@@ -1,3 +1,17 @@
+grillo.init(); => object
+
+grillo.init({
+	require:{
+		baseUrl: 'js/',
+		paths: {
+			foo: 'vendor/foo.1.1.js'
+		}
+	},
+	productlist:{
+		majorClass: 'major'
+	}
+});
+
 grillo API:
 
 	grillo.addUtility('utility');
@@ -9,3 +23,4 @@ grillo API:
 	
 	grillo.addComponent('component', ['dependency1', 'dependency2'], fn);
 	grillo.getAttr('role'); => 'data-vc-role'
+	
