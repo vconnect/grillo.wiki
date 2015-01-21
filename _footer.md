@@ -1,1 +1,1 @@
-![alt text](img/grillo-logo.png "Logo")
+![alt text](https://raw.githubusercontent.com/vconnect/grillo/master/img/grillo-logo.png "Logo")
