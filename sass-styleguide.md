@@ -254,10 +254,6 @@ In general, the SCSS file organization should follow something like this:
 scss/
 |
 |-- global/                   # Global stuffs
-|   |-- modules/              # Common modules
-|   |   |-- _utility.scss     # Module name
-|   |   |-- _colors.scss      # Etc...
-|   |   ...
 |   |-- components/           # Partials
 |   |   |-- _base.sass
 |   |   |-- _buttons.scss     # buttons
