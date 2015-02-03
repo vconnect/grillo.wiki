@@ -5,9 +5,8 @@ Grillo is a front-end framework for developing web applications with a defined s
 
 By calling it a front-end framework, it is not only just a framework containing HTML, CSS and JS files, but also one with a predefined set of tasks that are run by the [Grunt build system](http://gruntjs.com/). Grillo combines parts of frameworks, patterns and best practices to form a complete structure for creating web applications.
 
-- [JavaScript Documentation](js)
+- [JavaScript Documentation](JavaScript-API-Documentation)
 - [Sass Documentation](sass)
-- [API Documentation](api)
 
 Grillo utilizes the following open source projects:
 - [Foundation framework by Zurb](http://foundation.zurb.com/)

@@ -1,7 +1,29 @@
-#Grillo JavaScript API Documentation
+##Basic Concepts
+
+The Grillo framework is based on a component-based structure and uses a couple of terminologies.
+
+###Component
+The behaviour of elements (modules or sections) in grillo are controlled by components. A component is a script that defines the behaviour of a part of any project built using grillo. It is added using the component system.
+
+```js
+grillo.addComponent('component_name', function(scope){
+	var isPrivateThing = true;
+	var isAnotherPrivate = true;
+	return {
+		init:function(){
+			// Contains component initialization code
+		}
+	};
+});
+```
+
+###Utility
+A utility in grillo refers to all components that have functions that can be utilised by other components in the project. They are used for major components that are going to be required within other components for them to function properly. They basically extend the functionality provided by the core system. They are not to be used instead of the pubsub system but can be used in such scenarios where the pubsub system might not be adequate.
+
+##Using the framework
 The process of creating javascript components for the VConnect Web has been streamlined by combining them under a single namespace `grillo`.
 
-##Setting up the files
+###Setting up the files
 Grillo was designed without dependencies on any external JavaScript library. However, [Modernizr](http://www.modernizr.com) acts as a shim for HTML5 elements that older browsers may not recognize, and provides detection for mobile devices. Modernizr is placed in the `<head>` of the document.
 
 	<script src="/js/vendor/modernizr.js"></script>
@@ -14,7 +36,7 @@ Before the closing tag, load the Grillo scripts starting with the `grillo.core.j
 
 Preferably, you should compile all the JS files and any other plugins into a single minified file before loading it on the page. The compilation process would be handled by the grunt build plugin already setup in the project (More on this later).
 
-##Initialization
+###Initialization
 After all the necessary scripts have been loaded into the page, the app can be initialized by simply calling:
 
 	<script>
@@ -23,7 +45,7 @@ After all the necessary scripts have been loaded into the page, the app can be i
 
 *This script should be placed at the end of the document.*
 
-##Configuration
+###Configuration
 You can also provide configuration options which will be used in the initialisation of the various components. For example,
 
 ```
@@ -38,7 +60,7 @@ grillo.init({
 ```
 
 
-##Adding Custom Components
+###Adding Custom Components
 You can add other required components to the app easily by structuring your component JS file thus:
 
 ```
@@ -65,10 +87,10 @@ Note the `;` at the beginning, just before the plugin declaration. This prevents
 	<script src="/js/grillo.new_comp.js"></script>
 
 
-##Functions
+###Functions
 There are a couple of utility functions provided in the grillo scope for use in your custom components and in the global scope to make the development of your application easier, faster, and more efficient. The grillo object is automatically passed to the components (the `scope` variable), thus the utility functions can be accessed with the `scope` object within your component. In the global scope, the functions can be accessed with the `grillo` object. The various functions are explained in details below.
 
-##init()
+####init()
 This method initializes all the components that have been added to the framework.
 
 ```js
@@ -91,7 +113,7 @@ grillo.init({
 });
 ```
 
-##addComponent()
+####addComponent()
 This method is used to add a component to the framework. The method defines a function that returns an object containing the `init` method as well as other public methods. The grillo scope is passed to the method defining the component, such that all utility functions and public APIs of the framework can be accessed.
 
 ```js
@@ -110,7 +132,7 @@ grillo.addComponent('dolphin', function(scope){
 });
 ```
 
-##addUtility()
+####addUtility()
 This method is used to add a utility to the framework. This basically adds the returned object/function to the grillo scope so it is accessible by other components within the framework. The grillo scope is passed to the method defining the component, such that all utility functions and public APIs of the framework can be accessed.
 
 ```js
@@ -125,7 +147,7 @@ grillo.addUtility('dolphinUtil', function(scope){
 grillo.dolphinUtil('hello world.');
 ```
 
-##getAttr
+####getAttr
 Creates a namespaced attribute name based on the specified string parameter. The namespace is specified as a global configuration option. The default namespace is `data-vc-`.
 
 **app.getAttr([str],[val])**
@@ -139,7 +161,7 @@ e.g.
 `grillo.getAttr("option")` - Returns the namespaced attribute name. i.e. `data-vc-option`
 `grillo.getAttr("option", "next")` - Returns the namespaced attribute name. i.e. `[data-vc-option='next']`
 
-##require
+####require()
 Installs a script file that is required by downloading it and executing its content. It checks to make sure the script is correctly installed by checking the value returned from the test function, and then it executes the callback function. If no test function or value is passed, it installs the script and then executes the callback.
 
 **app.require(script, [test], [callback])**
@@ -187,7 +209,7 @@ grillo.require('jquery.js', testFn, {
 
 ```
 
-##render
+####render()
 A simple function to render a template with the passed data. The render function is adopted from the [Nano templating engine by Trix](https://github.com/trix/nano).
 
 ***Basic Usage***
@@ -222,14 +244,14 @@ and you get ready string:
 	<p>Hello Thomas Mazur! Your account is <strong>active</strong></p>
 ```
 
-##PubSub System
+###PubSub System
 The components that make up the application were designed to function in a decoupled manner (that is to remove any form of dependencies on any other component). This function can be accessed from the grillo object passed into each component. As such, direct communication between components of the application is not recommended. For scenarios where components need to send information between themselves, the pubsub system has been developed to take care of such communications.
 
 The pubsub system basically involves the subscription of a component/function to a specific channel/event in order to receive information from another component/function that publishes to that channel/event. Through this system, components don't need to know of the existence of other components. All that a component is aware of is the specific channel to subscribe to. This also ensures that components do not break and give errors when other components are not available.
 
 The functions in the pubsub system are detailed below:
 
-###publish()
+####publish()
 Publishes data to a a specified channel, passing data to subscribers to the channel
 
 **grillo.publish(channel, data)**
@@ -237,7 +259,7 @@ Publishes data to a a specified channel, passing data to subscribers to the chan
 * `channel` [string] - Specifies the channel to publish to.
 * `data` [object] - Specifies the data to be pushed to the subscribers.
 
-###subscribe()
+####subscribe()
 Subscribes to a specified channel to receive data published into it.
 
 **grillo.subscribe(channel, callback)**
@@ -245,7 +267,7 @@ Subscribes to a specified channel to receive data published into it.
 * `channel` [string] - Specifies the channel to publish to.
 * `callback` [function] - Function called when there is a publication.
 
-###unsubscribe()
+####unsubscribe()
 Unsubscribes from a specified channel
 
 **grillo.unscubscribe(channel)**
